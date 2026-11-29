@@ -1,0 +1,724 @@
+{
+  "nazwa": "System wspomagający wybór książki",
+  "cel": "ksiazka",
+  "atrybuty": {
+    "fabularna": {
+      "typ": "wybor",
+      "pytanie": "Czy książka ma być fabularna (powieść, a nie literatura faktu)?",
+      "wartosci": [
+        "tak",
+        "nie"
+      ]
+    },
+    "swiat_realny": {
+      "typ": "wybor",
+      "pytanie": "Czy akcja ma się dziać w realnym świecie?",
+      "wartosci": [
+        "tak",
+        "nie"
+      ]
+    },
+    "zagadki": {
+      "typ": "wybor",
+      "pytanie": "Czy lubisz zagadki i śledztwa?",
+      "wartosci": [
+        "tak",
+        "nie"
+      ]
+    },
+    "liczba_stron": {
+      "typ": "liczba",
+      "pytanie": "Ile maksymalnie stron ma mieć książka?",
+      "zakres": [
+        100,
+        1000
+      ]
+    },
+    "romanse": {
+      "typ": "wybor",
+      "pytanie": "Czy lubisz romanse?",
+      "wartosci": [
+        "tak",
+        "nie"
+      ]
+    },
+    "powiesci_hist": {
+      "typ": "wybor",
+      "pytanie": "Czy lubisz powieści historyczne?",
+      "wartosci": [
+        "tak",
+        "nie"
+      ]
+    },
+    "technologia": {
+      "typ": "wybor",
+      "pytanie": "Czy lubisz motywy technologii i kosmosu (science fiction)?",
+      "wartosci": [
+        "tak",
+        "nie"
+      ]
+    },
+    "magia": {
+      "typ": "wybor",
+      "pytanie": "Czy lubisz magię i fantastykę?",
+      "wartosci": [
+        "tak",
+        "nie"
+      ]
+    },
+    "wiedza_nauk": {
+      "typ": "wybor",
+      "pytanie": "Czy interesuje Cię wiedza naukowa lub poradnikowa?",
+      "wartosci": [
+        "tak",
+        "nie"
+      ]
+    },
+    "psychologia": {
+      "typ": "wybor",
+      "pytanie": "Czy interesuje Cię psychologia?",
+      "wartosci": [
+        "tak",
+        "nie"
+      ]
+    },
+    "nauki_scisle": {
+      "typ": "wybor",
+      "pytanie": "Czy interesują Cię nauki ścisłe (fizyka, kosmos)?",
+      "wartosci": [
+        "tak",
+        "nie"
+      ]
+    },
+    "historie_ludzi": {
+      "typ": "wybor",
+      "pytanie": "Czy lubisz czytać o prawdziwych historiach ludzi?",
+      "wartosci": [
+        "tak",
+        "nie"
+      ]
+    },
+    "wspolczesne": {
+      "typ": "wybor",
+      "pytanie": "Czy historia ma dotyczyć czasów współczesnych?",
+      "wartosci": [
+        "tak",
+        "nie"
+      ]
+    },
+    "podroze": {
+      "typ": "wybor",
+      "pytanie": "Czy lubisz książki o podróżach?",
+      "wartosci": [
+        "tak",
+        "nie"
+      ]
+    },
+    "historia": {
+      "typ": "wybor",
+      "pytanie": "Czy lubisz książki o historii?",
+      "wartosci": [
+        "tak",
+        "nie"
+      ]
+    },
+    "dlugosc_ksiazki": {
+      "typ": "wniosek",
+      "wartosci": [
+        "krotka",
+        "dluga"
+      ]
+    },
+    "rodzaj_literatury": {
+      "typ": "wniosek",
+      "wartosci": [
+        "piekna",
+        "faktu"
+      ]
+    },
+    "ksiazka": {
+      "typ": "wniosek",
+      "wartosci": [
+        "Morderstwo w Orient Expressie",
+        "Mężczyźni, którzy nienawidzą kobiet",
+        "Duma i uprzedzenie",
+        "Filar Ziemi",
+        "Kolor purpury",
+        "Diuna",
+        "Gra o tron",
+        "Folwark zwierzęcy",
+        "Pułapki myślenia. O myśleniu szybkim i wolnym",
+        "Krótka historia czasu",
+        "Bogaty ojciec, ubogi ojciec",
+        "Urodzony w niewoli",
+        "Maria Skłodowska-Curie",
+        "Heban",
+        "Kryminalne dzieje Piastów. Mroczna historia dynastii",
+        "Z zimną krwią"
+      ]
+    }
+  },
+  "reguly": [
+    {
+      "id": "P1",
+      "jesli": [
+        [
+          "liczba_stron",
+          "<",
+          300
+        ]
+      ],
+      "to": [
+        "dlugosc_ksiazki",
+        "krotka"
+      ],
+      "metafora": "Poniżej 300 stron to książka krótka."
+    },
+    {
+      "id": "P2",
+      "jesli": [
+        [
+          "liczba_stron",
+          ">=",
+          300
+        ]
+      ],
+      "to": [
+        "dlugosc_ksiazki",
+        "dluga"
+      ],
+      "metafora": "Od 300 stron wzwyż to książka długa."
+    },
+    {
+      "id": "W1",
+      "jesli": [
+        [
+          "fabularna",
+          "==",
+          "tak"
+        ]
+      ],
+      "to": [
+        "rodzaj_literatury",
+        "piekna"
+      ],
+      "metafora": "Czytelnik chce fabuły, więc szukamy w literaturze pięknej."
+    },
+    {
+      "id": "W2",
+      "jesli": [
+        [
+          "fabularna",
+          "==",
+          "nie"
+        ]
+      ],
+      "to": [
+        "rodzaj_literatury",
+        "faktu"
+      ],
+      "metafora": "Czytelnik nie chce fabuły, więc szukamy w literaturze faktu."
+    },
+    {
+      "id": "R1",
+      "jesli": [
+        [
+          "rodzaj_literatury",
+          "==",
+          "piekna"
+        ],
+        [
+          "swiat_realny",
+          "==",
+          "tak"
+        ],
+        [
+          "zagadki",
+          "==",
+          "tak"
+        ],
+        [
+          "dlugosc_ksiazki",
+          "==",
+          "krotka"
+        ]
+      ],
+      "to": [
+        "ksiazka",
+        "Morderstwo w Orient Expressie"
+      ],
+      "metafora": "Realny świat, zagadki i krótka książka: klasyczny kryminał.",
+      "coto": "Klasyczny krótki kryminał Agathy Christie: śledztwo w zatrzymanym przez śnieg pociągu."
+    },
+    {
+      "id": "R2",
+      "jesli": [
+        [
+          "rodzaj_literatury",
+          "==",
+          "piekna"
+        ],
+        [
+          "swiat_realny",
+          "==",
+          "tak"
+        ],
+        [
+          "zagadki",
+          "==",
+          "tak"
+        ],
+        [
+          "dlugosc_ksiazki",
+          "==",
+          "dluga"
+        ]
+      ],
+      "to": [
+        "ksiazka",
+        "Mężczyźni, którzy nienawidzą kobiet"
+      ],
+      "metafora": "Realny świat, zagadki i długa książka: obszerny thriller.",
+      "coto": "Długi szwedzki thriller kryminalny Stiega Larssona: dziennikarz i hakerka badają dawne zaginięcie."
+    },
+    {
+      "id": "R3",
+      "jesli": [
+        [
+          "rodzaj_literatury",
+          "==",
+          "piekna"
+        ],
+        [
+          "swiat_realny",
+          "==",
+          "tak"
+        ],
+        [
+          "zagadki",
+          "==",
+          "nie"
+        ],
+        [
+          "romanse",
+          "==",
+          "tak"
+        ]
+      ],
+      "to": [
+        "ksiazka",
+        "Duma i uprzedzenie"
+      ],
+      "metafora": "Realny świat, bez zagadek, za to romans.",
+      "coto": "Powieść obyczajowa Jane Austen o miłości, majątku i uprzedzeniach w angielskim społeczeństwie."
+    },
+    {
+      "id": "R4",
+      "jesli": [
+        [
+          "rodzaj_literatury",
+          "==",
+          "piekna"
+        ],
+        [
+          "swiat_realny",
+          "==",
+          "tak"
+        ],
+        [
+          "zagadki",
+          "==",
+          "nie"
+        ],
+        [
+          "romanse",
+          "==",
+          "nie"
+        ],
+        [
+          "powiesci_hist",
+          "==",
+          "tak"
+        ]
+      ],
+      "to": [
+        "ksiazka",
+        "Filar Ziemi"
+      ],
+      "metafora": "Realny świat, bez zagadek i romansu, za to historia.",
+      "coto": "Obszerna powieść historyczna Kena Folletta o budowie katedry w średniowiecznej Anglii."
+    },
+    {
+      "id": "R5",
+      "jesli": [
+        [
+          "rodzaj_literatury",
+          "==",
+          "piekna"
+        ],
+        [
+          "swiat_realny",
+          "==",
+          "tak"
+        ],
+        [
+          "zagadki",
+          "==",
+          "nie"
+        ],
+        [
+          "romanse",
+          "==",
+          "nie"
+        ],
+        [
+          "powiesci_hist",
+          "==",
+          "nie"
+        ]
+      ],
+      "to": [
+        "ksiazka",
+        "Kolor purpury"
+      ],
+      "metafora": "Realny świat bez zagadek, romansu i historii: powieść obyczajowa.",
+      "coto": "Powieść Alice Walker o losach czarnoskórej kobiety na amerykańskim Południu."
+    },
+    {
+      "id": "R6",
+      "jesli": [
+        [
+          "rodzaj_literatury",
+          "==",
+          "piekna"
+        ],
+        [
+          "swiat_realny",
+          "==",
+          "nie"
+        ],
+        [
+          "technologia",
+          "==",
+          "tak"
+        ]
+      ],
+      "to": [
+        "ksiazka",
+        "Diuna"
+      ],
+      "metafora": "Wymyślony świat z technologią i kosmosem: science fiction.",
+      "coto": "Klasyk science fiction Franka Herberta: walka o pustynną planetę Arrakis i przyprawę."
+    },
+    {
+      "id": "R7",
+      "jesli": [
+        [
+          "rodzaj_literatury",
+          "==",
+          "piekna"
+        ],
+        [
+          "swiat_realny",
+          "==",
+          "nie"
+        ],
+        [
+          "magia",
+          "==",
+          "tak"
+        ]
+      ],
+      "to": [
+        "ksiazka",
+        "Gra o tron"
+      ],
+      "metafora": "Wymyślony świat z magią: fantasy.",
+      "coto": "Epicka fantasy George'a R.R. Martina o walce o władzę w Westeros."
+    },
+    {
+      "id": "R8",
+      "jesli": [
+        [
+          "rodzaj_literatury",
+          "==",
+          "piekna"
+        ],
+        [
+          "swiat_realny",
+          "==",
+          "nie"
+        ],
+        [
+          "technologia",
+          "==",
+          "nie"
+        ],
+        [
+          "magia",
+          "==",
+          "nie"
+        ]
+      ],
+      "to": [
+        "ksiazka",
+        "Folwark zwierzęcy"
+      ],
+      "metafora": "Wymyślony świat bez technologii i magii: alegoria.",
+      "coto": "Krótka alegoryczna bajka polityczna George'a Orwella o rewolucji zwierząt."
+    },
+    {
+      "id": "R9",
+      "jesli": [
+        [
+          "rodzaj_literatury",
+          "==",
+          "faktu"
+        ],
+        [
+          "wiedza_nauk",
+          "==",
+          "tak"
+        ],
+        [
+          "psychologia",
+          "==",
+          "tak"
+        ]
+      ],
+      "to": [
+        "ksiazka",
+        "Pułapki myślenia. O myśleniu szybkim i wolnym"
+      ],
+      "metafora": "Wiedza naukowa i psychologia.",
+      "coto": "Książka Daniela Kahnemana o tym, jak działa nasz umysł i skąd biorą się błędy w ocenie."
+    },
+    {
+      "id": "R10",
+      "jesli": [
+        [
+          "rodzaj_literatury",
+          "==",
+          "faktu"
+        ],
+        [
+          "wiedza_nauk",
+          "==",
+          "tak"
+        ],
+        [
+          "psychologia",
+          "==",
+          "nie"
+        ],
+        [
+          "nauki_scisle",
+          "==",
+          "tak"
+        ]
+      ],
+      "to": [
+        "ksiazka",
+        "Krótka historia czasu"
+      ],
+      "metafora": "Wiedza naukowa i nauki ścisłe.",
+      "coto": "Popularnonaukowa książka Stephena Hawkinga o kosmosie, czarnych dziurach i początku Wszechświata."
+    },
+    {
+      "id": "R11",
+      "jesli": [
+        [
+          "rodzaj_literatury",
+          "==",
+          "faktu"
+        ],
+        [
+          "wiedza_nauk",
+          "==",
+          "tak"
+        ],
+        [
+          "psychologia",
+          "==",
+          "nie"
+        ],
+        [
+          "nauki_scisle",
+          "==",
+          "nie"
+        ]
+      ],
+      "to": [
+        "ksiazka",
+        "Bogaty ojciec, ubogi ojciec"
+      ],
+      "metafora": "Wiedza praktyczna bez psychologii i nauk ścisłych: poradnik.",
+      "coto": "Poradnik finansowy Roberta Kiyosakiego o podejściu do pieniędzy i inwestowania."
+    },
+    {
+      "id": "R12",
+      "jesli": [
+        [
+          "rodzaj_literatury",
+          "==",
+          "faktu"
+        ],
+        [
+          "wiedza_nauk",
+          "==",
+          "nie"
+        ],
+        [
+          "historie_ludzi",
+          "==",
+          "tak"
+        ],
+        [
+          "wspolczesne",
+          "==",
+          "tak"
+        ]
+      ],
+      "to": [
+        "ksiazka",
+        "Urodzony w niewoli"
+      ],
+      "metafora": "Prawdziwa historia człowieka z naszych czasów.",
+      "coto": "Wspomnienia Trevora Noaha z dzieciństwa w RPA w czasach apartheidu."
+    },
+    {
+      "id": "R13",
+      "jesli": [
+        [
+          "rodzaj_literatury",
+          "==",
+          "faktu"
+        ],
+        [
+          "wiedza_nauk",
+          "==",
+          "nie"
+        ],
+        [
+          "historie_ludzi",
+          "==",
+          "tak"
+        ],
+        [
+          "wspolczesne",
+          "==",
+          "nie"
+        ]
+      ],
+      "to": [
+        "ksiazka",
+        "Maria Skłodowska-Curie"
+      ],
+      "metafora": "Prawdziwa historia człowieka z dawnych czasów: biografia.",
+      "coto": "Biografia dwukrotnej noblistki, historia życia i pracy naukowej."
+    },
+    {
+      "id": "R14",
+      "jesli": [
+        [
+          "rodzaj_literatury",
+          "==",
+          "faktu"
+        ],
+        [
+          "wiedza_nauk",
+          "==",
+          "nie"
+        ],
+        [
+          "historie_ludzi",
+          "==",
+          "nie"
+        ],
+        [
+          "podroze",
+          "==",
+          "tak"
+        ]
+      ],
+      "to": [
+        "ksiazka",
+        "Heban"
+      ],
+      "metafora": "Nie o ludziach, tylko o podróżach: reportaż podróżniczy.",
+      "coto": "Reportaże Ryszarda Kapuścińskiego z podróży po Afryce."
+    },
+    {
+      "id": "R15",
+      "jesli": [
+        [
+          "rodzaj_literatury",
+          "==",
+          "faktu"
+        ],
+        [
+          "wiedza_nauk",
+          "==",
+          "nie"
+        ],
+        [
+          "historie_ludzi",
+          "==",
+          "nie"
+        ],
+        [
+          "podroze",
+          "==",
+          "nie"
+        ],
+        [
+          "historia",
+          "==",
+          "tak"
+        ]
+      ],
+      "to": [
+        "ksiazka",
+        "Kryminalne dzieje Piastów. Mroczna historia dynastii"
+      ],
+      "metafora": "Bez podróży, za to historia.",
+      "coto": "Książka historyczna o intrygach, zbrodniach i walce o władzę w dynastii Piastów."
+    },
+    {
+      "id": "R16",
+      "jesli": [
+        [
+          "rodzaj_literatury",
+          "==",
+          "faktu"
+        ],
+        [
+          "wiedza_nauk",
+          "==",
+          "nie"
+        ],
+        [
+          "historie_ludzi",
+          "==",
+          "nie"
+        ],
+        [
+          "podroze",
+          "==",
+          "nie"
+        ],
+        [
+          "historia",
+          "==",
+          "nie"
+        ]
+      ],
+      "to": [
+        "ksiazka",
+        "Z zimną krwią"
+      ],
+      "metafora": "Pozostała literatura faktu: reportaż o prawdziwej zbrodni.",
+      "coto": "Reportaż literacki Trumana Capote'a o prawdziwej zbrodni w amerykańskiej wsi."
+    }
+  ]
+}
